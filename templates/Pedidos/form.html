@@ -1,0 +1,13 @@
+{% extends 'general.html' %}
+{% block content %}
+
+<h2>Pedido</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ cliente_form.as_p }}
+    {{ pedido_form.as_p }}
+    <button class="btn">Guardar</button>
+</form>
+
+{% endblock %}

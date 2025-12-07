@@ -1,0 +1,29 @@
+{% extends 'general.html' %}
+{% block content %}
+
+<h2>Clientes</h2>
+<a class="btn" href="{% url 'crear_cliente' %}">Nuevo Cliente</a>
+
+<table>
+    <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Telefono</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for p in clientes %}
+    <tr>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.apellido }}</td>
+        <td>{{ p.telefono }}</td>
+        <td>
+            <a class="btn-edit" href="{% url 'editar_cliente' p.id %}">Editar</a>
+            <a class="btn-delete" href="{% url 'eliminar_cliente' p.id %}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}
